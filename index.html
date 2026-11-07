@@ -1749,11 +1749,11 @@ const MG={
  blocks(n=5){return Array.from({length:n},()=>{const x=num4();return numQ(`${blocksHtml(x)}<div class="hint">כמה זה?</div>`,x,swapPool(x),'בלוקים: '+fmtN(x))})},
  compare(n=8){return Array.from({length:n},()=>{let a,b;const m=rnd(0,2);do{const d=dig(num4()),e=[...d],i=rnd(0,m+1);e[i]=(e[i]+rnd(1,9))%10;a=undig(d);b=undig(e)}while(a===b||b<1000);
    return{t:'q',prompt:`<div class="en word bignum" dir="ltr">${fmtN(a)} <span class="blank">▢</span> ${fmtN(b)}</div><div class="hint">מה הסימן הנכון?</div>`,opts:['<','>'],ans:a<b?0:1,oc:'en',cls:'cmpo',lab:`השוואה: ${fmtN(a)} ? ${fmtN(b)}`,nosay:1}})},
- change(n=4){return Array.from({length:n},(_,i)=>{const x=num4(),d=dig(x),k=rnd(0,3);let nd;do nd=rnd(0,9);while(nd===d[k]||(k===3&&!nd));const e=[...d];e[k]=nd;const y=undig(e);
+ change(n=6){return Array.from({length:n},(_,i)=>{const x=num4(),d=dig(x),k=rnd(0,3);let nd;do nd=rnd(0,9);while(nd===d[k]||(k===3&&!nd));const e=[...d];e[k]=nd;const y=undig(e);
    const head=`<div class="word" style="font-size:1.25rem">במספר <span class="en">${fmtN(x)}</span> החליפי את ספרת ה${PL[k]} ל-<span class="en">${nd}</span></div>`;
    if(i%2===0)return numQ(`${head}<div class="hint">מהו המספר החדש?</div>`,y,swapPool(y),`החלפת ספרה: ${fmtN(x)} ← ${fmtN(y)}`);
    return{t:'q',prompt:`${head}<div class="hint">המספר החדש גדול או קטן מ-${fmtN(x)}?</div>`,opts:['גדול','קטן'],ans:y>x?0:1,oc:'',lab:`גדול/קטן: ${fmtN(x)} ← ${fmtN(y)}`,nosay:1}})},
- diff(n=4){return Array.from({length:n},()=>{const x=num4(),d=dig(x),k=rnd(0,3),can=[];for(let g=1;g<=9;g++){if(d[k]+g<=9)can.push([g,1]);if(d[k]-g>=0)can.push([g,0])}
+ diff(n=6){return Array.from({length:n},()=>{const x=num4(),d=dig(x),k=rnd(0,3),can=[];for(let g=1;g<=9;g++){if(d[k]+g<=9)can.push([g,1]);if(d[k]-g>=0)can.push([g,0])}
    const[g,up]=pick(can);
    return numQ(`<div class="word" style="font-size:1.25rem">במספר <span class="en">${fmtN(x)}</span> ${up?'הגדילי':'הקטיני'} את ספרת ה${PL[k]} ב-<span class="en">${g}</span></div><div class="hint">בכמה המספר ${up?'גדל':'קטן'}?</div>`,g*PLV[k],()=>g*PLV[rnd(0,3)],`${up?'הגדלת':'הקטנת'} ספרת ה${PL[k]} ב-${g}: ${fmtN(x)}`)})},
  mock(){return shuffle([...MG.place(2),...MG.table(1),...MG.words(2),...MG.build(1),...MG.expand(2),...MG.units(1),...MG.blocks(1),...MG.compare(3),...MG.change(2),...MG.diff(1)])}
@@ -1816,7 +1816,7 @@ V.act=()=>{const a=S.act;if(!a)return'';if(a.finished)return V.actDone();
 V.actDone=()=>{const a=S.act,p=P();
  if(a.prizes.length)return prizeScreen(a,'<button class="btn blue" data-act="again">עוד סיבוב</button><button class="btn ghost" data-act="hub">חזרה</button>');
  return`<div class="center" style="margin-top:20px"><div class="bounce" style="display:inline-block">${squish(p.avatar,'lg')}</div>
- ${a.mist?`<h1>כמעט! 💪</h1><p class="big">היו ${a.mist} טעויות</p><p>סיבוב בלי אף טעות נותן עד 5 כוכבים. נסי שוב!</p>`:`<h1>בלי אף טעות! 🎉</h1><p class="big">קיבלת ⭐ ${a.stars}</p>`}</div>
+ ${a.mist?`<h1>כמעט! 💪</h1><p class="big">היו ${a.mist} טעויות</p><p>סיבוב בלי אף טעות נותן עד 5 כוכבים. נסי שוב!</p>`:`<h1>בלי אף טעות! 🎉</h1><p class="big">קיבלת ⭐ ${a.stars}</p>`}<p class="hint">⭐ ${p.stars||0}/${spp()} עד הסקוויש הבא 🎁</p></div>
  ${a.prizes.map(i=>prizeCard(i)).join('')}
  <button class="btn blue" data-act="again">${a.mist?'נסי שוב':'עוד סיבוב'}</button><button class="btn ghost" data-act="hub">חזרה לתרגילים</button>`};
 
