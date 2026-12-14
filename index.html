@@ -1293,11 +1293,15 @@ function addStar(p,run){p.stars=(p.stars||0)+1;p.total=(p.total||0)+1;if(run)run
 // ---------- בחירת מילים (חזרה מרווחת) ----------
 function pool(){const p=P();return D.words.filter(w=>vis(w,p)&&(!S.lesson||w.lesson===S.lesson))}
 function pickWords(p,n){
- const now=Date.now(),L=pool();
- const due=L.filter(w=>p.prog[w.id]&&p.prog[w.id].due<=now).sort((a,b)=>p.prog[a.id].due-p.prog[b.id].due);
+ // כל סבב מילים שונות מהקודם; רק כשנגמרו המילים מתחילים מחדש באקראי
+ const now=Date.now(),all=pool(),key=p.id+'|'+(S.lesson||''),seen=(S.seen=S.seen||{})[key]||(S.seen[key]=new Set());
+ const L=all.filter(w=>!seen.has(w.id));
+ const due=shuffle(L.filter(w=>p.prog[w.id]&&p.prog[w.id].due<=now));
  const fresh=shuffle(L.filter(w=>!p.prog[w.id]));
  let out=[...due,...fresh].slice(0,n);
  if(out.length<Math.min(n,L.length))out=out.concat(shuffle(L.filter(w=>!out.includes(w))).slice(0,n-out.length));
+ if(out.length<Math.min(n,all.length)){seen.clear();out=out.concat(shuffle(all.filter(w=>!out.includes(w))).slice(0,n-out.length))}
+ out.forEach(w=>seen.add(w.id));
  return out;
 }
 function mark(p,w,res){
