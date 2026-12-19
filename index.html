@@ -606,7 +606,146 @@ kangaroo|קנגורו
 leg|רגל
 legs|רגליים
 list|רשימה
-zebra|זברה`}];
+zebra|זברה`},{lesson:'19/12/2026',owner:'אגם',off:['cards'],words:`
+talk|לדבר
+family|משפחה
+bird|ציפור
+fly|לעוף / זבוב
+English|אנגלית
+lesson|שיעור
+want|רוצה
+nice|נחמד
+rabbit|ארנב
+kitchen|מטבח
+lunch|ארוחת צהריים
+has|יש ל... (הוא/היא)
+sandwich|כריך
+chips|צ'יפס
+the|ה (יידוע)
+in|ב... (בתוך)
+on|על
+chair|כיסא
+new|חדש
+needs|צריך (הוא/היא)
+birthday|יום הולדת
+she|היא
+he|הוא
+my|שלי
+brother|אח
+food|אוכל
+look|להסתכל
+have|יש / לקבל
+thanks|תודה
+pet|חיית מחמד
+shop|חנות
+a fish|דג
+sheep|כבשה
+name|שם
+likes|אוהב (הוא/היא)
+phone|טלפון
+elephant|פיל
+pool|בריכה
+dolphin|דולפין
+ball|כדור
+photos|תמונות
+best|הכי טוב
+paper|נייר
+go|ללכת
+don't|לא (אל)
+blue|כחול
+desk|שולחן כתיבה
+three|שלוש
+two|שתיים
+notebook|מחברת
+homework|שיעורי בית
+an eraser|מחק
+please|בבקשה
+park|פארק
+riding|רוכב
+bike|אופניים
+see|לראות
+kittens|גורי חתולים
+behind|מאחורי
+near|ליד / קרוב
+an idea|רעיון
+takes|לוקח
+hospital|בית חולים
+where's|איפה (נמצא)
+where|איפה
+know|לדעת
+black|שחור
+sit|לשבת
+sitting|יושב
+a table|שולחן
+stand|לעמוד
+dances|רוקד
+it|זה
+jump|לקפוץ
+floor|רצפה
+run|לרוץ
+cleaning|מנקה
+who|מי
+what|מה
+beach|חוף
+zoo|גן חיות
+penguin|פינגווין
+turtle|צב
+lion|אריה
+store|חנות
+farm|חווה
+a sunny morning|בוקר שטוף שמש
+fast|מהר
+children|ילדים
+sea|ים
+swimming|שוחה
+watch|לצפות / שעון
+watching|צופה
+wearing|לובש
+swimsuit|בגד ים
+what's|מה (זה)
+drinking|שותה
+water|מים
+eating|אוכל (פועל)
+a dirty|מלוכלך
+help|לעזור
+I know|אני יודעת
+let's|בואו
+photo|תמונה
+Sophie|סופי
+under|מתחת
+by|ליד
+front of|מול
+among|בין (כמה)
+next to|לצד
+between|בין (שניים)
+happy|שמח
+sad|עצוב
+small|קטן
+big|גדול
+short|נמוך / קצר
+tall|גבוה
+school|בית ספר
+town|עיר קטנה / עיירה
+age|גיל
+a hat|כובע
+a mat|שטיחון
+grade|כיתה
+live|לגור
+bag|תיק
+six|שש
+ten|עשר
+bus|אוטובוס
+sun|שמש
+bat|עטלף / מחבט
+orange|כתום
+yellow|צהוב
+green|ירוק
+gray|אפור
+purple|סגול
+brown|חום
+white|לבן
+peach|אפרסק
+pink|ורוד`}];
 if(!D.avatarFix){D.profiles.forEach(p=>{if(!p.coll.length)p.avatar=7});D.avatarFix=1;save0();}
 if(!D.v3){D.profiles.forEach(p=>{p.total=p.stars||0;p.stars=(p.stars||0)%spp()});D.v3=1;save0();}
 if(!D.v2){D.profiles.forEach(p=>{if(!p.coll.includes(0))p.coll.unshift(0);if(!p.coll.includes(p.avatar))p.avatar=0});D.v2=1;save0();}
@@ -614,8 +753,8 @@ D.settings=D.settings||{goal:10};
 if(D.settings.exam===undefined)D.settings.exam={date:'2026-10-12',note:'חומר לחזרה: חוברת התכלת וספר Jet2 הירוק, עמ׳ 8-24'};
 D.profiles.forEach(p=>{if(p.en===undefined)p.en=p.name==='אגם'?'Agam':p.name==='שיר'?'Shir':''});
 save0();
-D.presets=D.presets||[];
-PRESETS.forEach(ps=>{if(D.presets.includes(ps.lesson))return;
+D.presets=D.presets||[];D.lcfg=D.lcfg||{};
+PRESETS.forEach(ps=>{if(D.presets.includes(ps.lesson))return;if(ps.off)D.lcfg[ps.lesson]={off:ps.off};
  ps.words.trim().split('\n').forEach(l=>{const[en,he]=l.split('|');D.words.push({id:uid(),en,he,lesson:ps.lesson,owner:ps.owner?((D.profiles.find(p=>p.name===ps.owner)||{}).id||''):''})});
  D.presets.push(ps.lesson);save0();});
 
@@ -1354,10 +1493,16 @@ function pickSq(free){const w=free.map(i=>isRare(i)?.6:1);let r=Math.random()*w.
 function addStar(p,run){p.stars=(p.stars||0)+1;p.total=(p.total||0)+1;if(run)run.stars++;if(p.stars>=spp()){p.stars=0;const free=[...Array(N_SQ).keys()].filter(i=>!p.coll.includes(i));if(free.length){const n=pickSq(free);p.coll.push(n);(p.nw=p.nw||[]).push(n);if(run)run.prizes.push(n)}}}
 
 // ---------- בחירת מילים (חזרה מרווחת) ----------
-function pool(){const p=P();return D.words.filter(w=>vis(w,p)&&(!S.lesson||w.lesson===S.lesson))}
-function pickWords(p,n){
+// הורה בוחר לכל שיעור אילו פעילויות פתוחות (ברירת מחדל: הכול). פעילות סגורה לא שואבת מילים מהשיעור, גם לא ב"כל המילים"
+const LACT=[['cards','🃏','כרטיסיות'],['match','🎮','משחק התאמה'],['fill','✍️','השלמת משפטים']];
+const actOn=(l,k)=>!(((D.lcfg||{})[l||'']||{}).off||[]).includes(k);
+const FSENTS={'19/12/2026':[['I have a book.','יש לי ספר.','have','book'],['Do you have a book?','יש לך ספר?','have','book'],["I don't have paper.",'אין לי נייר.',"don't",'paper'],["Let's go to school.",'בואו נלך לבית הספר.',"Let's",'school'],['Yes, I have a pencil.','כן, יש לי עיפרון.','have','pencil']]};
+const FNOUNS=['book','paper','pencil','school','desk','chair','bag','bike','park','ball','phone','notebook'],FGRAM=['have','has',"don't",'Do',"Let's",'is','am','are'];
+const fillSents=()=>{const p=P();return Object.keys(FSENTS).filter(l=>(!S.lesson||S.lesson===l)&&actOn(l,'fill')&&D.words.some(w=>w.lesson===l&&vis(w,p))).flatMap(l=>FSENTS[l])};
+function pool(k){const p=P();return D.words.filter(w=>vis(w,p)&&(!S.lesson||w.lesson===S.lesson)&&(!k||actOn(w.lesson,k)))}
+function pickWords(p,n,k){
  // כל סבב מילים שונות מהקודם; רק כשנגמרו המילים מתחילים מחדש באקראי
- const now=Date.now(),all=pool(),key=p.id+'|'+(S.lesson||''),seen=(S.seen=S.seen||{})[key]||(S.seen[key]=new Set());
+ const now=Date.now(),all=pool(k),key=p.id+'|'+(S.lesson||'')+'|'+(k||''),seen=(S.seen=S.seen||{})[key]||(S.seen[key]=new Set());
  const L=all.filter(w=>!seen.has(w.id));
  const due=shuffle(L.filter(w=>p.prog[w.id]&&p.prog[w.id].due<=now));
  const fresh=shuffle(L.filter(w=>!p.prog[w.id]));
@@ -1406,7 +1551,7 @@ const PET_SAY=[['Hello!','שלום! 👋'],['You can do it!','את יכולה! �
 function petTalk(){const b=document.getElementById('bub');if(!b)return;const[en,he]=PET_SAY[Math.random()*PET_SAY.length|0];
  b.innerHTML=`<span dir="ltr">${en}</span> ${he}`;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');say(en);
  const st=document.querySelector('.stage');if(st)for(let i=0;i<5;i++){const h=document.createElement('span');h.className='heart';h.textContent=['💖','✨','⭐','💗'][i%4];h.style.left=(30+Math.random()*40)+'%';h.style.animationDelay=i*.09+'s';st.appendChild(h);setTimeout(()=>h.remove(),1500)}}
-V.home=()=>{const p=P(),goal=D.settings.goal,cnt=p.day===today()?p.dayCount:0,ls=lessons(),n=pool().length,[gr,ge]=GREET(),C=339.3,fr=Math.min(1,cnt/goal),done=cnt>=goal;
+V.home=()=>{const p=P(),goal=D.settings.goal,cnt=p.day===today()?p.dayCount:0,ls=lessons(),n=pool().length,nc=pool('cards').length,nm=pool('match').length,nf=fillSents().length,[gr,ge]=GREET(),C=339.3,fr=Math.min(1,cnt/goal),done=cnt>=goal;
  const tile=(i,cls,ic,t,act,x='')=>`<button class="atile ${cls}" style="--i:${i}" data-act="${act}" ${x}><span class="ic">${ic}</span>${t}</button>`;
  return`
  <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -1426,9 +1571,9 @@ V.home=()=>{const p=P(),goal=D.settings.goal,cnt=p.day===today()?p.dayCount:0,ls
  ${n<1?'<div class="panel center">אין עדיין מילים. בקשו מההורים להוסיף בהגדרות ⚙️</div>':''}
  <div class="opts2"><select data-change="lesson" aria-label="שיעור"><option value="">📖 כל המילים</option>${ls.map(l=>`<option ${S.lesson===l?'selected':''}>${esc(l)}</option>`).join('')}</select>
   <button class="dirb" data-act="mode" data-v="${S.mode==='en2he'?'he2en':'en2he'}">${S.mode==='en2he'?'אנגלית ← עברית':'עברית ← אנגלית'} 🔄</button></div>
- <button class="btn blue cta has-gift" data-act="game" ${n<2?'disabled':''}>🎮 משחק התאמה</button>
+ ${nm>=2?`<button class="btn blue cta has-gift" data-act="game">🎮 משחק התאמה</button>`:''}${nf?`<button class="btn green cta" data-act="fill">✍️ משלימים משפטים</button>`:''}
  <div class="tgrid">
-  ${tile(1,'a-green','🃏','תרגול','practice',n<1?'disabled':'')}${tile(2,'a-yellow','🧩','תרגילים','hub')}
+  ${tile(1,'a-green','🃏','תרגול','practice',nc<1?'disabled':'')}${tile(2,'a-yellow','🧩','תרגילים','hub')}
   ${tile(3,'a-pink','🏆','הסקווישים שלי','prizes')}${tile(4,'a-blue','🎨','האייקון והצבע','look')}</div>
  <div class="foot"><button data-act="parent">📊 מידע להורה</button><button data-act="settings">⚙️ הגדרות</button></div>`};
 
@@ -1532,7 +1677,7 @@ const lessonPanels=()=>{
  return`<div class="hint" style="margin:0 4px">כל שיעור שייך לילדה אחת, או לשתיהן.</div>`+secs.map(sc=>{
   const names=[...new Set(D.words.filter(w=>(w.owner||'')===sc.o).map(w=>w.lesson||''))];
   return`<div class="panel"><h3>${sc.t}</h3>
-  ${names.map(l=>`<div class="lrow" data-act="openl" data-l="${esc(l)}" data-o="${sc.o}"><span class="big">📖 ${esc(l||'ללא שיעור')}</span><span class="hint">${D.words.filter(w=>(w.lesson||'')===l&&(w.owner||'')===sc.o).length} מילים</span><span class="sp"></span><button class="x" data-act="dellesson" data-l="${esc(l)}" data-o="${sc.o}" title="מחיקת שיעור">🗑️</button><span class="chev">‹</span></div>`).join('')||'<p class="hint">אין עדיין שיעורים</p>'}
+  ${names.map(l=>`<div class="lrow" data-act="openl" data-l="${esc(l)}" data-o="${sc.o}"><span class="big">📖 ${esc(l||'ללא שיעור')}</span><span class="hint">${D.words.filter(w=>(w.lesson||'')===l&&(w.owner||'')===sc.o).length} מילים${(((D.lcfg||{})[l]||{}).off||[]).length?' · 🎛️ מוגבל':''}</span><span class="sp"></span><button class="x" data-act="dellesson" data-l="${esc(l)}" data-o="${sc.o}" title="מחיקת שיעור">🗑️</button><span class="chev">‹</span></div>`).join('')||'<p class="hint">אין עדיין שיעורים</p>'}
   <button class="btn small green" style="margin-top:6px" data-act="newl" data-o="${sc.o}">➕ שיעור חדש</button></div>`}).join('')};
 
 V.settings=()=>{
@@ -1580,6 +1725,8 @@ V.lessonEdit=()=>{
   <input data-lname value="${esc(l)}" placeholder="למשל: 12.10.26"></div>
  <div class="panel"><label style="margin-top:0">👧 של מי השיעור?</label>
   <select data-lowner>${D.profiles.map(p=>`<option value="${p.id}" ${o===p.id?'selected':''}>${esc(p.name)} בלבד</option>`).join('')}<option value="" ${o===''?'selected':''}>שתיהן (משותף)</option></select></div>
+ <div class="panel"><h3>🎛️ פעילויות פתוחות בשיעור</h3><div class="hint" style="margin-bottom:6px">מה שלא מסומן — לא יופיע לילדה, והמילים של השיעור לא ישמשו בו (גם ב"כל המילים")</div>
+  ${LACT.filter(([k])=>k!=='fill'||FSENTS[l]).map(([k,ic,t])=>`<label class="setrow" style="gap:10px"><input type="checkbox" data-lact="${k}" ${actOn(l,k)?'checked':''} style="width:26px;height:26px"><span>${ic} ${t}</span></label>`).join('')}</div>
  <div class="panel"><h3>➕ הוספת מילה</h3>
   <label>אנגלית</label><input id="ne" dir="ltr" autocapitalize="off" style="text-align:left">
   <label>עברית</label><input id="nh">
@@ -1614,12 +1761,12 @@ function modal(html){const m=document.createElement('div');m.className='modal';m
 
 // ---------- פעולות ----------
 function startPractice(){
- const p=P(),q=shuffle(pickWords(p,PER_SESSION));
+ const p=P(),q=shuffle(pickWords(p,PER_SESSION,'cards'));
  if(!q.length)return;
  S.run={q,i:0,stars:0,know:0,total:q.length,prizes:[],retried:new Set()};go('practice');
 }
 function startGame(){
- const p=P(),ws=pickWords(p,5);if(ws.length<2)return;
+ const p=P(),ws=pickWords(p,5,'match');if(ws.length<2)return;
  S.game={en:shuffle(ws),he:shuffle(ws),done:[],sel:null,left:ws.length,stars:0,prizes:[],mistakes:0,wrong:[]};go('game');
 }
 function saveFile(name,text){if(window.AndroidApp){AndroidApp.save(name,text);return}
@@ -1815,6 +1962,12 @@ const G={
  cloze(n=6){return sample(SENTS,n).map(s=>{const k=s[2],opts=shuffle([k,...sample(SENTS.map(x=>x[2]).filter(x=>x!==k),2)]);
    return{t:'q',prompt:`<div class="en word sent">${esc(s[0].replace(new RegExp('\\b'+k+'\\b','i'),'____'))}</div><div class="hint">${esc(s[1])}</div>`,fin:s[0],opts,ans:opts.indexOf(k),oc:'en',lab:'משפט: '+s[0]}})},
  order(n=4){return sample(SENTS,n).map(s=>{const w=s[0].split(' ');return{t:'b',w:1,prompt:`<div class="word" style="font-size:1.6rem">${esc(s[1])}</div>${sayBtn(s[0])}<div class="hint">סדרי את המילים למשפט באנגלית</div>`,say:s[0],target:w,tiles:shuf2(w),lab:'סידור משפט: '+s[0]}})},
+ fill(n=4){const cap=s=>s[0].toUpperCase()+s.slice(1);
+  return sample(fillSents(),n).flatMap(s=>[[2,FGRAM],[3,FNOUNS]].map(([ix,pl])=>{
+   const key=s[ix],toks=s[0].split(' '),ti=toks.findIndex(t=>t.replace(/[.,?!]/g,'').toLowerCase()===key.toLowerCase());if(ti<0)return null;
+   const raw=toks[ti],tail=raw.match(/[.,?!]+$/)||[''],ans=raw.replace(/[.,?!]+$/,''),up=ans[0]===ans[0].toUpperCase(),f=x=>up?cap(x):x.toLowerCase();
+   const pl2=pl.map(f).filter(x=>x.toLowerCase()!==ans.toLowerCase()),opts=shuffle([ans,...sample(pl2,3)]);toks[ti]='____'+tail[0];
+   return{t:'q',prompt:`<div class="en word sent">${esc(toks.join(' '))}</div>${sayBtn(s[0])}<div class="hint">${esc(s[1])}</div>`,fin:s[0],opts,ans:opts.indexOf(ans),oc:'en',lab:'השלמת משפט: '+s[0]}}).filter(Boolean))},
  mock(p){const cats=Object.keys(CATS);return shuffle([...G.first(3),...G.vowel(3),...G.spell(2),...G.name(p),...G.vocab(pick(cats),2),...G.letters(5),...G.colors().slice(0,1),...G.colors().slice(2,4),...G.cloze(2),...G.order(1)])}
 };
 // ---------- חשבון: מבנה עשרוני (מספרים עד 9,999) ----------
@@ -1878,6 +2031,7 @@ const RUN={
  name:()=>['✏️ בונים את השם',()=>G.name(P())],
  colors:()=>['🎨 צבעים',()=>G.colors()],
  cloze:()=>['💬 מילה חסרה במשפט',()=>G.cloze(6)],
+ fill:()=>['✍️ משלימים משפטים',()=>G.fill(4)],
  order:()=>['🧩 מסדרים משפט',()=>G.order(4)],
  vocab:c=>[CAT_ICON[c]+' '+CAT_NAME[c],()=>[...G.vocab(c,6),...G.vocabMatch(c)]],
  mock:()=>['🎓 מבחן דמה',()=>G.mock(P())],
@@ -1950,7 +2104,8 @@ function setupTrace(){const c=document.getElementById('tc');if(!c)return;const d
  c.onpointerup=c.onpointercancel=()=>{on=false}}
 
 Object.assign(A,{
- hub(){const m=S.act&&/^math/.test(S.act.key);S.act=null;go(m?'math':'acts')},
+ hub(){const k=S.act?S.act.key:'',m=/^math/.test(k);S.act=null;go(k==='fill'?'home':m?'math':'acts')},
+ fill(){const[t,g]=RUN.fill();startAct(t,g,'fill')},
  math(){go('math')},
  run(el){const k=el.dataset.k,p=P();
   if(k==='trace'){if(!(p.en||'').trim())return alert('ההורה צריך להגדיר שם באנגלית בהגדרות ← הילדות');return go('trace')}
@@ -1985,7 +2140,7 @@ function logItem(){const a=S.act,it=a.items[a.i];if(!it)return;
  save()}
 const bakWarn=()=>{const t=(D.settings||{}).lastBackup,d=t?Math.floor((Date.now()-t)/864e5):null;
  return d===null||d>=7?`<div class="pcard exam"><b>💾 ${d===null?'עוד לא יצרת גיבוי':'הגיבוי האחרון לפני '+d+' ימים'}</b><div class="hint">מומלץ לייצא גיבוי לפני כל עדכון.</div><button class="btn small blue" style="width:auto;margin-top:8px" data-act="export">⬇️ ייצוא גיבוי עכשיו</button></div>`:''};
-const ACT_NAME={cards:'כרטיסיות',match:'משחק התאמה',trace:'כותבים שם',letters:'אותיות',first:'אות ראשונה',vowel:'אות חסרה',spell:'בונים מילה',name:'בונים שם',colors:'צבעים',cloze:'משפט חסר',order:'מסדרים משפט',mock:'מבחן דמה'};
+const ACT_NAME={cards:'כרטיסיות',match:'משחק התאמה',trace:'כותבים שם',letters:'אותיות',first:'אות ראשונה',vowel:'אות חסרה',spell:'בונים מילה',name:'בונים שם',colors:'צבעים',cloze:'משפט חסר',order:'מסדרים משפט',mock:'מבחן דמה',fill:'משלימים משפטים'};
 const srcName=k=>{const[b,c]=String(k).split(':');return b==='math'?'חשבון: '+(MATH_NAME[c]||c):b==='vocab'?'אוצר מילים: '+(CAT_NAME[c]||c):(ACT_NAME[b]||b)};
 const fmtTs=ts=>new Date(ts).toLocaleString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
 const failedEv=e=>e.src==='cards'&&e.type==='w'?e.res!=='know':(e.m||0)>0;
@@ -2087,7 +2242,8 @@ document.addEventListener('change',e=>{
  if(e.target.dataset.lowner!==undefined){D.words.forEach(w=>{if((w.lesson||'')===S.sl&&(w.owner||'')===(S.so||''))w.owner=e.target.value});S.so=e.target.value;save()}
  if(e.target.dataset.lname!==undefined){const nl=e.target.value.trim();
   if(!nl){e.target.value=S.sl;return}
-  D.words.forEach(w=>{if((w.lesson||'')===S.sl&&(w.owner||'')===(S.so||''))w.lesson=nl});if(S.lesson===S.sl)S.lesson=nl;S.sl=nl;save()}
+  D.words.forEach(w=>{if((w.lesson||'')===S.sl&&(w.owner||'')===(S.so||''))w.lesson=nl});if(S.lesson===S.sl)S.lesson=nl;if(D.lcfg[S.sl]){D.lcfg[nl]=D.lcfg[S.sl];delete D.lcfg[S.sl]}S.sl=nl;save()}
+ if(e.target.dataset.lact){const k=e.target.dataset.lact,c=D.lcfg[S.sl]||(D.lcfg[S.sl]={off:[]});c.off=c.off.filter(x=>x!==k);if(!e.target.checked)c.off.push(k);save();render(true);return}
  if(e.target.dataset.en){const p=D.profiles.find(p=>p.id===e.target.dataset.en);if(p){p.en=e.target.value.trim();save()}}
  if(e.target.dataset.exam){D.settings.exam=D.settings.exam||{};D.settings.exam[e.target.dataset.exam]=e.target.value.trim();save()}
  if(e.target.dataset.coll!==undefined){D.settings.flatColl=e.target.value==='1';save()}
