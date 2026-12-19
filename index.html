@@ -1494,9 +1494,11 @@ function addStar(p,run){p.stars=(p.stars||0)+1;p.total=(p.total||0)+1;if(run)run
 
 // ---------- בחירת מילים (חזרה מרווחת) ----------
 // הורה בוחר לכל שיעור אילו פעילויות פתוחות (ברירת מחדל: הכול). פעילות סגורה לא שואבת מילים מהשיעור, גם לא ב"כל המילים"
-const LACT=[['cards','🃏','כרטיסיות'],['match','🎮','משחק התאמה'],['fill','✍️','השלמת משפטים']];
+const LACT=[['cards','🃏','כרטיסיות'],['match','🎮','משחק התאמה'],['fill','✍️','השלמת משפטים'],['opp','↔️','הפכים']];
 const actOn=(l,k)=>!(((D.lcfg||{})[l||'']||{}).off||[]).includes(k);
 const FSENTS={'19/12/2026':[['I have a book.','יש לי ספר.','have','book'],['Do you have a book?','יש לך ספר?','have','book'],["I don't have paper.",'אין לי נייר.',"don't",'paper'],["Let's go to school.",'בואו נלך לבית הספר.',"Let's",'school'],['Yes, I have a pencil.','כן, יש לי עיפרון.','have','pencil']]};
+const OPPS={'19/12/2026':[['happy','sad','שמח','עצוב'],['big','small','גדול','קטן'],['short','tall','נמוך','גבוה'],['sit','stand','לשבת','לעמוד'],['black','white','שחור','לבן'],['behind','in front of','מאחורי','מול']]};
+const oppPairs=()=>{const p=P();return Object.keys(OPPS).filter(l=>(!S.lesson||S.lesson===l)&&actOn(l,'opp')&&D.words.some(w=>w.lesson===l&&vis(w,p))).flatMap(l=>OPPS[l])};
 const FNOUNS=['book','paper','pencil','school','desk','chair','bag','bike','park','ball','phone','notebook'],FGRAM=['have','has',"don't",'Do',"Let's",'is','am','are'];
 const fillSents=()=>{const p=P();return Object.keys(FSENTS).filter(l=>(!S.lesson||S.lesson===l)&&actOn(l,'fill')&&D.words.some(w=>w.lesson===l&&vis(w,p))).flatMap(l=>FSENTS[l])};
 function pool(k){const p=P();return D.words.filter(w=>vis(w,p)&&(!S.lesson||w.lesson===S.lesson)&&(!k||actOn(w.lesson,k)))}
@@ -1551,7 +1553,7 @@ const PET_SAY=[['Hello!','שלום! 👋'],['You can do it!','את יכולה! �
 function petTalk(){const b=document.getElementById('bub');if(!b)return;const[en,he]=PET_SAY[Math.random()*PET_SAY.length|0];
  b.innerHTML=`<span dir="ltr">${en}</span> ${he}`;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');say(en);
  const st=document.querySelector('.stage');if(st)for(let i=0;i<5;i++){const h=document.createElement('span');h.className='heart';h.textContent=['💖','✨','⭐','💗'][i%4];h.style.left=(30+Math.random()*40)+'%';h.style.animationDelay=i*.09+'s';st.appendChild(h);setTimeout(()=>h.remove(),1500)}}
-V.home=()=>{const p=P(),goal=D.settings.goal,cnt=p.day===today()?p.dayCount:0,ls=lessons(),n=pool().length,nc=pool('cards').length,nm=pool('match').length,nf=fillSents().length,[gr,ge]=GREET(),C=339.3,fr=Math.min(1,cnt/goal),done=cnt>=goal;
+V.home=()=>{const p=P(),goal=D.settings.goal,cnt=p.day===today()?p.dayCount:0,ls=lessons(),n=pool().length,nc=pool('cards').length,nm=pool('match').length,nf=fillSents().length,no=oppPairs().length,[gr,ge]=GREET(),C=339.3,fr=Math.min(1,cnt/goal),done=cnt>=goal;
  const tile=(i,cls,ic,t,act,x='')=>`<button class="atile ${cls}" style="--i:${i}" data-act="${act}" ${x}><span class="ic">${ic}</span>${t}</button>`;
  return`
  <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -1571,7 +1573,7 @@ V.home=()=>{const p=P(),goal=D.settings.goal,cnt=p.day===today()?p.dayCount:0,ls
  ${n<1?'<div class="panel center">אין עדיין מילים. בקשו מההורים להוסיף בהגדרות ⚙️</div>':''}
  <div class="opts2"><select data-change="lesson" aria-label="שיעור"><option value="">📖 כל המילים</option>${ls.map(l=>`<option ${S.lesson===l?'selected':''}>${esc(l)}</option>`).join('')}</select>
   <button class="dirb" data-act="mode" data-v="${S.mode==='en2he'?'he2en':'en2he'}">${S.mode==='en2he'?'אנגלית ← עברית':'עברית ← אנגלית'} 🔄</button></div>
- ${nm>=2?`<button class="btn blue cta has-gift" data-act="game">🎮 משחק התאמה</button>`:''}${nf?`<button class="btn green cta" data-act="fill">✍️ משלימים משפטים</button>`:''}
+ ${nm>=2?`<button class="btn blue cta has-gift" data-act="game">🎮 משחק התאמה</button>`:''}${nf||no?`<div style="display:flex;gap:8px">${nf?`<button class="btn green cta" data-act="fill">✍️ משפטים</button>`:''}${no?`<button class="btn yellow cta" data-act="opp">↔️ הפכים</button>`:''}</div>`:''}
  <div class="tgrid">
   ${tile(1,'a-green','🃏','תרגול','practice',nc<1?'disabled':'')}${tile(2,'a-yellow','🧩','תרגילים','hub')}
   ${tile(3,'a-pink','🏆','הסקווישים שלי','prizes')}${tile(4,'a-blue','🎨','האייקון והצבע','look')}</div>
@@ -1726,7 +1728,7 @@ V.lessonEdit=()=>{
  <div class="panel"><label style="margin-top:0">👧 של מי השיעור?</label>
   <select data-lowner>${D.profiles.map(p=>`<option value="${p.id}" ${o===p.id?'selected':''}>${esc(p.name)} בלבד</option>`).join('')}<option value="" ${o===''?'selected':''}>שתיהן (משותף)</option></select></div>
  <div class="panel"><h3>🎛️ פעילויות פתוחות בשיעור</h3><div class="hint" style="margin-bottom:6px">מה שלא מסומן — לא יופיע לילדה, והמילים של השיעור לא ישמשו בו (גם ב"כל המילים")</div>
-  ${LACT.filter(([k])=>k!=='fill'||FSENTS[l]).map(([k,ic,t])=>`<label class="setrow" style="gap:10px"><input type="checkbox" data-lact="${k}" ${actOn(l,k)?'checked':''} style="width:26px;height:26px"><span>${ic} ${t}</span></label>`).join('')}</div>
+  ${LACT.filter(([k])=>k==='cards'||k==='match'||(k==='fill'?FSENTS:OPPS)[l]).map(([k,ic,t])=>`<label class="setrow" style="gap:10px"><input type="checkbox" data-lact="${k}" ${actOn(l,k)?'checked':''} style="width:26px;height:26px"><span>${ic} ${t}</span></label>`).join('')}</div>
  <div class="panel"><h3>➕ הוספת מילה</h3>
   <label>אנגלית</label><input id="ne" dir="ltr" autocapitalize="off" style="text-align:left">
   <label>עברית</label><input id="nh">
@@ -1962,6 +1964,9 @@ const G={
  cloze(n=6){return sample(SENTS,n).map(s=>{const k=s[2],opts=shuffle([k,...sample(SENTS.map(x=>x[2]).filter(x=>x!==k),2)]);
    return{t:'q',prompt:`<div class="en word sent">${esc(s[0].replace(new RegExp('\\b'+k+'\\b','i'),'____'))}</div><div class="hint">${esc(s[1])}</div>`,fin:s[0],opts,ans:opts.indexOf(k),oc:'en',lab:'משפט: '+s[0]}})},
  order(n=4){return sample(SENTS,n).map(s=>{const w=s[0].split(' ');return{t:'b',w:1,prompt:`<div class="word" style="font-size:1.6rem">${esc(s[1])}</div>${sayBtn(s[0])}<div class="hint">סדרי את המילים למשפט באנגלית</div>`,say:s[0],target:w,tiles:shuf2(w),lab:'סידור משפט: '+s[0]}})},
+ opp(n=8){const ps=oppPairs(),all=ps.flatMap(x=>[x[0],x[1]]);
+  return sample(ps.flatMap(x=>[[x[0],x[1],x[2],x[3]],[x[1],x[0],x[3],x[2]]]),n).map(([a,b,ha,hb])=>{const opts=shuffle([b,...sample(all.filter(x=>x!==a&&x!==b),3)]);
+   return{t:'q',prompt:`<div class="hint">מה ההפך של</div><div class="en word" data-say="${esc(a)}">${esc(a)}</div>${sayBtn(a)}<div class="hint">${esc(ha)}</div>`,say:a,fin:b,opts,ans:opts.indexOf(b),oc:'en',lab:'הפכים: '+a+' ↔ '+b}})},
  fill(n=4){const cap=s=>s[0].toUpperCase()+s.slice(1);
   return sample(fillSents(),n).flatMap(s=>[[2,FGRAM],[3,FNOUNS]].map(([ix,pl])=>{
    const key=s[ix],toks=s[0].split(' '),ti=toks.findIndex(t=>t.replace(/[.,?!]/g,'').toLowerCase()===key.toLowerCase());if(ti<0)return null;
@@ -2032,6 +2037,7 @@ const RUN={
  colors:()=>['🎨 צבעים',()=>G.colors()],
  cloze:()=>['💬 מילה חסרה במשפט',()=>G.cloze(6)],
  fill:()=>['✍️ משלימים משפטים',()=>G.fill(4)],
+ opp:()=>['↔️ הפכים',()=>G.opp(8)],
  order:()=>['🧩 מסדרים משפט',()=>G.order(4)],
  vocab:c=>[CAT_ICON[c]+' '+CAT_NAME[c],()=>[...G.vocab(c,6),...G.vocabMatch(c)]],
  mock:()=>['🎓 מבחן דמה',()=>G.mock(P())],
@@ -2104,8 +2110,9 @@ function setupTrace(){const c=document.getElementById('tc');if(!c)return;const d
  c.onpointerup=c.onpointercancel=()=>{on=false}}
 
 Object.assign(A,{
- hub(){const k=S.act?S.act.key:'',m=/^math/.test(k);S.act=null;go(k==='fill'?'home':m?'math':'acts')},
+ hub(){const k=S.act?S.act.key:'',m=/^math/.test(k);S.act=null;go(k==='fill'||k==='opp'?'home':m?'math':'acts')},
  fill(){const[t,g]=RUN.fill();startAct(t,g,'fill')},
+ opp(){const[t,g]=RUN.opp();startAct(t,g,'opp')},
  math(){go('math')},
  run(el){const k=el.dataset.k,p=P();
   if(k==='trace'){if(!(p.en||'').trim())return alert('ההורה צריך להגדיר שם באנגלית בהגדרות ← הילדות');return go('trace')}
@@ -2140,7 +2147,7 @@ function logItem(){const a=S.act,it=a.items[a.i];if(!it)return;
  save()}
 const bakWarn=()=>{const t=(D.settings||{}).lastBackup,d=t?Math.floor((Date.now()-t)/864e5):null;
  return d===null||d>=7?`<div class="pcard exam"><b>💾 ${d===null?'עוד לא יצרת גיבוי':'הגיבוי האחרון לפני '+d+' ימים'}</b><div class="hint">מומלץ לייצא גיבוי לפני כל עדכון.</div><button class="btn small blue" style="width:auto;margin-top:8px" data-act="export">⬇️ ייצוא גיבוי עכשיו</button></div>`:''};
-const ACT_NAME={cards:'כרטיסיות',match:'משחק התאמה',trace:'כותבים שם',letters:'אותיות',first:'אות ראשונה',vowel:'אות חסרה',spell:'בונים מילה',name:'בונים שם',colors:'צבעים',cloze:'משפט חסר',order:'מסדרים משפט',mock:'מבחן דמה',fill:'משלימים משפטים'};
+const ACT_NAME={cards:'כרטיסיות',match:'משחק התאמה',trace:'כותבים שם',letters:'אותיות',first:'אות ראשונה',vowel:'אות חסרה',spell:'בונים מילה',name:'בונים שם',colors:'צבעים',cloze:'משפט חסר',order:'מסדרים משפט',mock:'מבחן דמה',fill:'משלימים משפטים',opp:'הפכים'};
 const srcName=k=>{const[b,c]=String(k).split(':');return b==='math'?'חשבון: '+(MATH_NAME[c]||c):b==='vocab'?'אוצר מילים: '+(CAT_NAME[c]||c):(ACT_NAME[b]||b)};
 const fmtTs=ts=>new Date(ts).toLocaleString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
 const failedEv=e=>e.src==='cards'&&e.type==='w'?e.res!=='know':(e.m||0)>0;
